@@ -9,9 +9,10 @@ export default defineConfig({
   root: path.resolve(clientRoot),
   plugins: [react()],
   server: {
-    host: '127.0.0.1',
-    port: 4173,
+    host: '0.0.0.0',
+    port: Number(process.env.PORT) || 4173,
     strictPort: true,
+    allowedHosts: ['.onrender.com'],
     proxy: {
       '/api': 'http://127.0.0.1:4174'
     }
